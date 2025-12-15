@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamour Beauty Salon - Your Beauty Destination</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200') center/cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #ff69b4;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #e91e63;
+        }
+
+        .hero-content {
+            margin-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content .tagline {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .hero-content p {
+            font-size: 19px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #e91e63;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(233,30,99,0.4);
+        }
+
+        .btn:hover {
+            background: #d81558;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(233,30,99,0.6);
+        }
+
+        .section {
+            padding: 80px 5%;
+            width: 100%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #2c2c2c;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 60px;
+            font-style: italic;
+        }
+
+        .about {
+            background: #fff;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content h2 {
+            font-size: 36px;
+            margin-bottom: 25px;
+            color: #2c2c2c;
+            font-weight: 700;
+        }
+
+        .about-content p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            flex: 1;
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=800') center/cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .services {
+            background: #fdf5f8;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+            position: relative;
+            height: 380px;
+        }
+
+        .service-card-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover .service-card-bg {
+            transform: scale(1.1);
+        }
+
+        .service-card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover .service-card-overlay {
+            background: linear-gradient(to top, rgba(233,30,99,0.95) 0%, rgba(233,30,99,0.7) 100%);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border-color: #e91e63;
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: white;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .service-card .price {
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .service-card p {
+            color: rgba(255,255,255,0.95);
+            font-size: 14px;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .contact {
+            background: #2c2c2c;
+            color: white;
+        }
+
+        .contact .section-title {
+            color: white;
+        }
+
+        .contact .section-subtitle {
+            color: #ccc;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-item {
+            padding: 30px 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(233,30,99,0.2);
+            transform: translateY(-5px);
+        }
+
+        .contact-item h3 {
+            font-size: 22px;
+            margin-bottom: 18px;
+            color: #e91e63;
+            font-weight: 600;
+        }
+
+        .contact-item p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        .contact-item a {
+            color: #e91e63;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #d81558;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 16px;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .hero-content .tagline {
+                font-size: 18px;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+            }
+
+            .about {
+                flex-direction: column;
+            }
+
+            .about-image {
+                width: 100%;
+                height: 300px;
+            }
+
+            .section {
+                padding: 60px 5%;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .service-card {
+                height: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">GLAMOUR SALON</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <div class="hero-content">
+            <h1>Glamour Beauty Salon</h1>
+            <p class="tagline">Where Beauty Meets Excellence</p>
+            <p>Professional Hair, Nails & Beauty Services</p>
+            <a href="#services" class="btn">View Our Services</a>
+        </div>
+    </header>
+
+    <section class="about section" id="about">
+        <div class="about-content">
+            <h2>Welcome to Glamour</h2>
+            <p>At Glamour Beauty Salon, we believe every woman deserves to look and feel her absolute best. Our team of skilled stylists and beauty experts are dedicated to bringing out your natural beauty.</p>
+            <p>From stunning hairstyles to flawless nails and rejuvenating spa treatments, we offer a complete range of beauty services in a relaxing, luxurious environment.</p>
+            <p>Using premium products and the latest techniques, we ensure you leave our salon feeling confident, refreshed, and absolutely gorgeous.</p>
+        </div>
+        <div class="about-image"></div>
+    </section>
+
+    <section class="services section" id="services">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Premium beauty treatments tailored just for you</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800');"></div>
+                <div class="service-card-overlay">
+                    <h3>Hair Styling & Cuts</h3>
+                    <div class="price">From ₦5,000</div>
+                    <p>Professional cuts, styling, blowouts, and hair treatments. Transform your look with our expert stylists.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=800');"></div>
+                <div class="service-card-overlay">
+                    <h3>Braids & Weaving</h3>
+                    <div class="price">From ₦8,000</div>
+                    <p>Beautiful braids, weaves, and extensions. Choose from box braids, Ghana weaving, and more.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800');"></div>
+                <div class="service-card-overlay">
+                    <h3>Manicure & Pedicure</h3>
+                    <div class="price">From ₦4,000</div>
+                    <p>Pamper your hands and feet with our luxury nail care services. Gel polish and nail art available.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800');"></div>
+                <div class="service-card-overlay">
+                    <h3>Makeup Services</h3>
+                    <div class="price">From ₦15,000</div>
+                    <p>Flawless makeup for weddings, parties, and special events. Bridal packages available.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=800');"></div>
+                <div class="service-card-overlay">
+                    <h3>Facial Treatments</h3>
+                    <div class="price">From ₦6,000</div>
+                    <p>Rejuvenating facials and skincare treatments for glowing, healthy skin.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800');"></div>
+                <div class="service-card-overlay">
+                    <h3>Lash Extensions</h3>
+                    <div class="price">From ₦10,000</div>
+                    <p>Beautiful, natural-looking lash extensions. Wake up gorgeous every day!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact section" id="contact">
+        <h2 class="section-title">Visit Us Today</h2>
+        <p class="section-subtitle">Book your appointment now</p>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <h3>📍 Location</h3>
+                <p>456 Beauty Avenue<br>City Center<br>Nigeria</p>
+            </div>
+            <div class="contact-item">
+                <h3>📞 Contact</h3>
+                <p><a href="tel:08098765432">0809 876 5432</a><br><br>Call or WhatsApp</p>
+            </div>
+            <div class="contact-item">
+                <h3>⏰ Hours</h3>
+                <p>Monday - Saturday<br>9:00 AM - 7:00 PM<br><br>Closed Sundays</p>
+            </div>
+            <div class="contact-item">
+                <h3>💝 Specials</h3>
+                <p>Bridal packages<br>Group bookings<br><br>Student discounts</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Glamour Beauty Salon. All rights reserved.</p>
+        <p style="margin-top: 15px; font-size: 12px;">Website designed by 17 AI</p>
+    </footer>
+</body>
+</html>
